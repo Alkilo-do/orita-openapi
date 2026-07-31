@@ -1,5 +1,7 @@
 # orita-openapi
 
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/57030177-e887c847-4113-482a-a4c5-34609ec90ac6)
+
 OpenAPI 3.1 specification for the [Orita Provider Resolution API](https://orita.online).
 
 ## Live spec
@@ -11,7 +13,12 @@ OpenAPI 3.1 specification for the [Orita Provider Resolution API](https://orita.
 
 ## Import into your tooling
 
-### Postman
+### Run in Postman
+Click to import the full collection (5 folders, 15 requests, automatic variable saving):
+
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/57030177-e887c847-4113-482a-a4c5-34609ec90ac6)
+
+### Postman (manual import)
 1. Open Postman → Import
 2. Paste: `https://orita.online/openapi.json`
 3. Click Import

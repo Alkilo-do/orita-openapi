@@ -1,0 +1,70 @@
+openapi: "3.1.0"
+info:
+  title: "Orita Provider Resolution API"
+  version: "1.0.0"
+  description: "Search your provider network, apply eligibility rules, resolve real-time availability, and safely confirm bookings through one API."
+servers:
+  - url: "https://orita.online/api/v1"
+    description: "Production"
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: "http"
+      scheme: "bearer"
+paths:
+  /resolutions:
+    post:
+      operationId: "createResolution"
+      summary: "Create a provider resolution"
+      description: "Search the provider network, apply eligibility rules, and return ranked explained options. Does not create a booking."
+      tags: ["Resolution"]
+  /resolutions/{id}:
+    get:
+      operationId: "getResolution"
+      summary: "Get a resolution"
+      tags: ["Resolution"]
+  /resolutions/{id}/options/{optionId}/hold:
+    post:
+      operationId: "holdOption"
+      summary: "Hold a resolution option"
+      tags: ["Resolution"]
+    delete:
+      operationId: "releaseHold"
+      summary: "Release a held option"
+      tags: ["Resolution"]
+  /resolutions/{id}/confirm:
+    post:
+      operationId: "confirmResolution"
+      summary: "Confirm a resolution and create the booking"
+      description: "Revalidates availability and atomically confirms. Requires customer approval before calling."
+      tags: ["Resolution"]
+  /professionals:
+    post:
+      operationId: "createProfessional"
+      summary: "Create a professional"
+      tags: ["Provider Graph"]
+    get:
+      operationId: "listProfessionals"
+      summary: "List professionals"
+      tags: ["Provider Graph"]
+  /bookings:
+    post:
+      operationId: "createBooking"
+      summary: "Create a direct booking"
+      tags: ["Direct Scheduling"]
+  /bookings/{id}/reschedule:
+    post:
+      operationId: "rescheduleBooking"
+      summary: "Reschedule a booking"
+      tags: ["Direct Scheduling"]
+  /bookings/{id}/cancel:
+    post:
+      operationId: "cancelBooking"
+      summary: "Cancel a booking"
+      tags: ["Direct Scheduling"]
+tags:
+  - name: "Resolution"
+  - name: "Provider Graph"
+  - name: "Direct Scheduling"
